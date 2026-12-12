@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Seamlesstitch — Hyderabad</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Work+Sans:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#EDE6D6;
+    --ink-dim:#B9AF9C;
+    --ground:#1A1712;
+    --ground-2:#221D16;
+    --wine:#7A2233;
+    --emerald:#1F4B3F;
+    --gold:#C9A24B;
+    --gold-soft:#8C7534;
+    --line: rgba(201,162,75,0.35);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--ground);
+    color:var(--ink);
+    font-family:'Work Sans', sans-serif;
+    font-weight:300;
+    overflow-x:hidden;
+    position:relative;
+  }
+  h1,h2,h3,.display{
+    font-family:'Cormorant Garamond', serif;
+    font-weight:500;
+    letter-spacing:0.01em;
+  }
+  .mono{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.72rem;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--gold);
+  }
+  a{color:inherit;text-decoration:none;}
+
+  /* ---- thread signature: a single gold path running the length of the page ---- */
+  #thread-svg{
+    position:absolute;
+    top:0; left:0;
+    width:100%;
+    height:100%;
+    z-index:1;
+    pointer-events:none;
+  }
+  #thread-path{
+    fill:none;
+    stroke:var(--gold);
+    stroke-width:1.1;
+    stroke-dasharray:1;
+    stroke-dashoffset:1;
+    opacity:0.55;
+  }
+
+  .wrap{position:relative;z-index:2;}
+  section{
+    padding:7rem 8vw;
+    position:relative;
+  }
+  @media(max-width:700px){ section{padding:4.5rem 6vw;} }
+
+  /* ---- Nav ---- */
+  nav{
+    position:fixed;
+    top:0; left:0; right:0;
+    z-index:50;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:1.6rem 8vw;
+    background:linear-gradient(to bottom, rgba(26,23,18,0.9), transparent);
+    backdrop-filter:blur(2px);
+  }
+  .logo{
+    font-family:'Cormorant Garamond',serif;
+    font-size:1.4rem;
+    letter-spacing:0.06em;
+  }
+  .nav-links{display:flex;gap:2.2rem;}
+  .nav-links a{font-size:0.78rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-dim);transition:color .3s;}
+  .nav-links a:hover{color:var(--gold);}
+  @media(max-width:700px){ .nav-links{display:none;} }
+
+  /* ---- Hero ---- */
+  .hero{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:flex-start;
+    padding-top:8rem;
+    background:
+      radial-gradient(ellipse 80% 60% at 70% 20%, rgba(122,34,51,0.35), transparent 60%),
+      radial-gradient(ellipse 70% 50% at 20% 80%, rgba(31,75,63,0.35), transparent 60%),
+      var(--ground);
+  }
+  .hero .mono{margin-bottom:1.6rem;}
+  .hero h1{
+    font-size:clamp(2.6rem, 7vw, 5.6rem);
+    line-height:1.05;
+    max-width:16ch;
+    font-style:italic;
+    font-weight:500;
+  }
+  .hero h1 em{
+    color:var(--gold);
+    font-style:normal;
+  }
+  .hero p{
+    margin-top:1.8rem;
+    max-width:42ch;
+    font-size:1.05rem;
+    color:var(--ink-dim);
+    line-height:1.6;
+  }
+  .hero-cta{
+    margin-top:2.6rem;
+    display:inline-block;
+    border:1px solid var(--gold);
+    padding:0.9rem 2rem;
+    font-size:0.78rem;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    transition:background .35s, color .35s;
+  }
+  .hero-cta:hover{background:var(--gold);color:var(--ground);}
+  .scroll-cue{
+    position:absolute;
+    bottom:2.5rem; left:8vw;
+    font-size:0.7rem;
+    color:var(--ink-dim);
+    letter-spacing:0.15em;
+  }
+  .scroll-cue::after{
+    content:'';
+    display:block;
+    width:1px; height:2.4rem;
+    background:var(--gold);
+    margin-top:0.6rem;
+    animation:pulse-line 2.2s ease-in-out infinite;
+  }
+  @keyframes pulse-line{
+    0%,100%{opacity:0.2; transform:scaleY(0.6); transform-origin:top;}
+    50%{opacity:1; transform:scaleY(1); transform-origin:top;}
+  }
+
+  /* ---- Section headers ---- */
+  .sec-head{margin-bottom:3rem; max-width:52ch;}
+  .sec-head h2{font-size:clamp(1.8rem,3.5vw,2.6rem); font-style:italic; margin-top:0.6rem;}
+  .sec-head p{color:var(--ink-dim); margin-top:0.9rem; font-size:0.95rem; line-height:1.6;}
+
+  /* ---- Editions carousel ---- */
+  .editions-row{
+    display:flex;
+    gap:2rem;
+    overflow-x:auto;
+    padding-bottom:1.5rem;
+    scrollbar-width:thin;
+    scrollbar-color:var(--gold-soft) transparent;
+  }
+  .edition-card{
+    flex:0 0 300px;
+    background:var(--ground-2);
+    border:1px solid rgba(201,162,75,0.15);
+    position:relative;
+    transition:transform .4s, border-color .4s;
+  }
+  .edition-card:hover{transform:translateY(-6px); border-color:var(--gold);}
+  .edition-img{
+    height:380px;
+    background:linear-gradient(160deg, var(--wine), #3a1420 60%, var(--ground-2));
+    position:relative;
+    overflow:hidden;
+  }
+  .edition-img.emerald{background:linear-gradient(160deg, var(--emerald), #0f2a22 60%, var(--ground-2));}
+  .edition-img.gold-dusk{background:linear-gradient(160deg, #4a3b12, #2a2210 60%, var(--ground-2));}
+  .edition-tag{
+    position:absolute; top:1rem; left:1rem;
+    font-size:0.65rem;
+  }
+  .edition-info{padding:1.4rem;}
+  .edition-info h3{font-size:1.3rem; font-style:italic; margin-bottom:0.3rem;}
+  .edition-info .meta{display:flex; justify-content:space-between; align-items:center; margin-top:1rem;}
+  .edition-info .price{opacity:0; font-size:0.85rem; color:var(--gold); transition:opacity .3s;}
+  .edition-card:hover .price{opacity:1;}
+
+  /* ---- Design DNA search ---- */
+  .dna-search{
+    display:flex;
+    align-items:center;
+    border-bottom:1px solid var(--line);
+    padding-bottom:1rem;
+    margin-bottom:2rem;
+    gap:1rem;
+  }
+  .dna-search input{
+    background:transparent;
+    border:none;
+    outline:none;
+    color:var(--ink);
+    font-family:'Cormorant Garamond',serif;
+    font-style:italic;
+    font-size:1.4rem;
+    flex:1;
+  }
+  .dna-search input::placeholder{color:var(--ink-dim);}
+  .dna-tags{display:flex; flex-wrap:wrap; gap:0.7rem;}
+  .dna-tag{
+    border:1px solid rgba(201,162,75,0.4);
+    padding:0.5rem 1.1rem;
+    font-size:0.72rem;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--ink-dim);
+    cursor:pointer;
+    transition:all .3s;
+  }
+  .dna-tag:hover, .dna-tag.active{background:var(--gold); color:var(--ground); border-color:var(--gold);}
+
+  /* ---- Reserved collection ---- */
+  .reserved{
+    background:var(--ground-2);
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+  }
+  .reserved-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:1px;
+    background:var(--line);
+    margin-top:2rem;
+  }
+  @media(max-width:700px){ .reserved-grid{grid-template-columns:1fr;} }
+  .reserved-item{
+    background:var(--ground-2);
+    aspect-ratio:3/4;
+    filter:blur(6px) brightness(0.5);
+    background:linear-gradient(145deg, var(--wine), var(--emerald));
+    transition:filter .4s;
+  }
+  .reserved-item:hover{filter:blur(3px) brightness(0.65);}
+  .request-btn{
+    margin-top:2.2rem;
+    display:inline-block;
+    background:var(--gold);
+    color:var(--ground);
+    padding:0.9rem 2.2rem;
+    font-size:0.78rem;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+  }
+
+  /* ---- Hands ---- */
+  .hands-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:2.5rem;
+    margin-top:2rem;
+  }
+  @media(max-width:700px){ .hands-grid{grid-template-columns:1fr;} }
+  .hand-card .circle{
+    width:88px; height:88px;
+    border-radius:50%;
+    border:1px solid var(--gold);
+    margin-bottom:1.2rem;
+  }
+  .hand-card h3{font-style:italic; font-size:1.2rem;}
+  .hand-card .mono{display:block; margin-top:0.3rem;}
+  .hand-card p{color:var(--ink-dim); font-size:0.88rem; margin-top:0.7rem; line-height:1.55;}
+
+  /* ---- Call CTA ---- */
+  .call-cta{
+    text-align:center;
+    border-top:1px solid var(--line);
+  }
+  .call-cta h2{font-size:clamp(2rem,4vw,3rem); font-style:italic; max-width:20ch; margin:0 auto 1.5rem;}
+  .call-cta .hero-cta{margin-top:1rem;}
+
+  footer{
+    padding:3rem 8vw;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-top:1px solid var(--line);
+    font-size:0.78rem;
+    color:var(--ink-dim);
+  }
+  footer .links{display:flex; gap:1.6rem;}
+  @media(max-width:700px){ footer{flex-direction:column; gap:1rem; text-align:center;} }
+
+  @media (prefers-reduced-motion: reduce){
+    .scroll-cue::after{animation:none;}
+    #thread-path{transition:none;}
+  }
+</style>
+</head>
+<body>
+
+<svg id="thread-svg" preserveAspectRatio="none">
+  <path id="thread-path" d=""></path>
+</svg>
+
+<nav>
+  <div class="logo">Seamlesstitch</div>
+  <div class="nav-links">
+    <a href="#editions">Editions</a>
+    <a href="#reserved">Reserved</a>
+    <a href="#hands">The Hands</a>
+    <a href="#call">Book a Call</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <section class="hero">
+    <div class="mono">Hyderabad, India</div>
+    <h1>One thread.<br>One story.<br><em>One you.</em></h1>
+    <p>Every lehenga, saree and dress is designed and hand-finished in Hyderabad, in small numbered editions — never mass-produced, never repeated once sold out.</p>
+    <a class="hero-cta" href="#editions">View current editions</a>
+    <div class="scroll-cue">SCROLL</div>
+  </section>
+
+  <section id="editions">
+    <div class="sec-head">
+      <div class="mono">Current Editions</div>
+      <h2>Pieces in circulation right now</h2>
+      <p>Each design is made in a fixed, small quantity. Once an edition is gone, it does not return.</p>
+    </div>
+    <div class="editions-row">
+      <div class="edition-card">
+        <div class="edition-img">
+          <div class="edition-tag mono">Edition 3 / 8</div>
+        </div>
+        <div class="edition-info">
+          <h3>Charminar Dusk</h3>
+          <div class="mono" style="color:var(--ink-dim)">Kanjeevaram silk · Zardozi</div>
+          <div class="meta">
+            <span class="mono">5 remaining</span>
+            <span class="price">₹ on request</span>
+          </div>
+        </div>
+      </div>
+      <div class="edition-card">
+        <div class="edition-img emerald">
+          <div class="edition-tag mono">Edition 6 / 10</div>
+        </div>
+        <div class="edition-info">
+          <h3>Nizami Green</h3>
+          <div class="mono" style="color:var(--ink-dim)">Raw silk · Hand-block</div>
+          <div class="meta">
+            <span class="mono">4 remaining</span>
+            <span class="price">₹ on request</span>
+          </div>
+        </div>
+      </div>
+      <div class="edition-card">
+        <div class="edition-img gold-dusk">
+          <div class="edition-tag mono">Edition 1 / 1</div>
+        </div>
+        <div class="edition-info">
+          <h3>Monsoon Palette</h3>
+          <div class="mono" style="color:var(--ink-dim)">Organza · Kundan</div>
+          <div class="meta">
+            <span class="mono">One-of-one</span>
+            <span class="price">₹ on request</span>
+          </div>
+        </div>
+      </div>
+      <div class="edition-card">
+        <div class="edition-img">
+          <div class="edition-tag mono">Edition 2 / 6</div>
+        </div>
+        <div class="edition-info">
+          <h3>Old City Rose</h3>
+          <div class="mono" style="color:var(--ink-dim)">Georgette · Thread work</div>
+          <div class="meta">
+            <span class="mono">3 remaining</span>
+            <span class="price">₹ on request</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <div class="mono">Find by Feeling</div>
+      <h2>Search the design DNA</h2>
+    </div>
+    <div class="dna-search">
+      <input type="text" placeholder="Try 'Old Hyderabad' or 'Minimal Royal'...">
+    </div>
+    <div class="dna-tags">
+      <div class="dna-tag active">Old Hyderabad</div>
+      <div class="dna-tag">Minimal Royal</div>
+      <div class="dna-tag">Monsoon Palette</div>
+      <div class="dna-tag">Bridal Rebellion</div>
+      <div class="dna-tag">Nizami Heritage</div>
+      <div class="dna-tag">Modern Drape</div>
+    </div>
+  </section>
+
+  <section id="reserved" class="reserved">
+    <div class="sec-head">
+      <div class="mono">By Invitation</div>
+      <h2>The Reserved Collection</h2>
+      <p>Three pieces are held back from public view each season, shown only to those who request access.</p>
+    </div>
+    <div class="reserved-grid">
+      <div class="reserved-item"></div>
+      <div class="reserved-item"></div>
+      <div class="reserved-item"></div>
+    </div>
+    <a class="request-btn" href="#">Request Access</a>
+  </section>
+
+  <section id="hands">
+    <div class="sec-head">
+      <div class="mono">Provenance</div>
+      <h2>Meet the hands behind the thread</h2>
+    </div>
+    <div class="hands-grid">
+      <div class="hand-card">
+        <div class="circle"></div>
+        <h3>Lakshmi</h3>
+        <span class="mono">Zardozi · 22 years</span>
+        <p>Has hand-embroidered every zardozi piece in the Old Hyderabad line since 2023.</p>
+      </div>
+      <div class="hand-card">
+        <div class="circle"></div>
+        <h3>Ramulu</h3>
+        <span class="mono">Kundan setting · 17 years</span>
+        <p>Sets every stone by hand, one piece a week, no exceptions.</p>
+      </div>
+      <div class="hand-card">
+        <div class="circle"></div>
+        <h3>Fatima</h3>
+        <span class="mono">Hand-block printing · 14 years</span>
+        <p>Carves and prints the blocks used across the Nizami Heritage collection.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="call" class="call-cta">
+    <div class="mono" style="margin-bottom:1rem;">Anywhere in the world</div>
+    <h2>See it before you wear it</h2>
+    <p style="color:var(--ink-dim); max-width:40ch; margin:0 auto;">Book a 15-minute video walkthrough with our Hyderabad studio — fabric texture, drape and zari detail, live.</p>
+    <a class="hero-cta" href="#">Book a Fabric Call</a>
+  </section>
+
+  <footer>
+    <div>Designed and stitched in Hyderabad, worn everywhere.</div>
+    <div class="links">
+      <a href="#">Instagram</a>
+      <a href="#">WhatsApp</a>
+    </div>
+  </footer>
+
+</div>
+
+<script>
+  // Build a thread path that winds down through the page, roughly tracing section centers
+  function buildThread(){
+    const svg = document.getElementById('thread-svg');
+    const path = document.getElementById('thread-path');
+    const h = document.body.scrollHeight;
+    const w = window.innerWidth;
+    svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+    svg.setAttribute('width', w);
+    svg.setAttribute('height', h);
+
+    let d = `M ${w*0.06} 0`;
+    const steps = 14;
+    for(let i=1;i<=steps;i++){
+      const y = (h/steps)*i;
+      const x = (i % 2 === 0) ? w*0.94 : w*0.06;
+      const midY = y - (h/steps)/2;
+      d += ` Q ${x} ${midY}, ${x} ${y}`;
+    }
+    path.setAttribute('d', d);
+    const len = path.getTotalLength();
+    path.style.strokeDasharray = len;
+    path.style.strokeDashoffset = len;
+  }
+
+  function onScroll(){
+    const path = document.getElementById('thread-path');
+    const len = path.getTotalLength();
+    const scrollTop = window.scrollY;
+    const docHeight = document.body.scrollHeight - window.innerHeight;
+    const progress = Math.min(scrollTop / docHeight, 1);
+    path.style.strokeDashoffset = len * (1 - progress);
+  }
+
+  window.addEventListener('load', () => { buildThread(); onScroll(); });
+  window.addEventListener('resize', buildThread);
+  window.addEventListener('scroll', onScroll);
+
+  // DNA tag toggle
+  document.querySelectorAll('.dna-tag').forEach(tag => {
+    tag.addEventListener('click', () => {
+      document.querySelectorAll('.dna-tag').forEach(t => t.classList.remove('active'));
+      tag.classList.add('active');
+    });
+  });
+</script>
+
+</body>
+</html>
