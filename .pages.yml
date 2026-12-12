@@ -9,7 +9,6 @@ content:
     path: content/site.json
     format: json
     fields:
-      - { name: brand_native, label: Brand name in Hindi, type: string }
       - name: nav
         label: Menu
         type: object
