@@ -1,6 +1,10 @@
 {
-  "brand_native": "सीमलेस स्टिच",
-  "nav": { "editions": "Editions", "reserved": "Reserved", "hands": "The Hands", "call": "Book a Call" },
+  "nav": {
+    "editions": "Editions",
+    "reserved": "Reserved",
+    "hands": "The Hands",
+    "call": "Book a Call"
+  },
   "hero": {
     "blessing": "शुभ आरंभ",
     "location": "Hyderabad, India",
@@ -20,7 +24,14 @@
     "eyebrow": "Find by Feeling",
     "heading": "Search the design DNA",
     "placeholder": "Try 'Old Hyderabad' or 'Minimal Royal'...",
-    "items": ["Old Hyderabad", "Minimal Royal", "Monsoon Palette", "Bridal Rebellion", "Temple Heritage", "Modern Drape"]
+    "items": [
+      "Old Hyderabad",
+      "Minimal Royal",
+      "Monsoon Palette",
+      "Bridal Rebellion",
+      "Temple Heritage",
+      "Modern Drape"
+    ]
   },
   "reserved": {
     "eyebrow": "By Invitation",
@@ -30,7 +41,10 @@
     "button_link": "#",
     "locked_label": "Locked"
   },
-  "hands": { "eyebrow": "Provenance", "heading": "Meet the hands behind the thread" },
+  "hands": {
+    "eyebrow": "Provenance",
+    "heading": "Meet the hands behind the thread"
+  },
   "call": {
     "eyebrow": "Anywhere in the world",
     "heading": "See it before you wear it",
