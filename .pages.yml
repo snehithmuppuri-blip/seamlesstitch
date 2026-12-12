@@ -1,0 +1,125 @@
+# Pages CMS config (pagescms.org). Sign in there with GitHub and pick this repo.
+media:
+  input: images
+  output: /images
+content:
+  - name: site
+    label: Page text and links
+    type: file
+    path: content/site.json
+    format: json
+    fields:
+      - { name: brand_native, label: Brand name in Hindi, type: string }
+      - name: nav
+        label: Menu
+        type: object
+        fields:
+          - { name: editions, label: Editions, type: string }
+          - { name: reserved, label: Reserved, type: string }
+          - { name: hands, label: The Hands, type: string }
+          - { name: call, label: Book a Call, type: string }
+      - name: hero
+        label: Top of page
+        type: object
+        fields:
+          - { name: blessing, label: Small blessing line, type: string }
+          - { name: location, label: Location line, type: string }
+          - { name: line1, label: Headline line 1, type: string }
+          - { name: line2, label: Headline line 2, type: string }
+          - { name: line3, label: Headline line 3 (highlighted), type: string }
+          - { name: text, label: Intro paragraph, type: text }
+          - { name: button, label: Button text, type: string }
+          - { name: featured_label, label: Caption on the arch, type: string }
+      - name: editions
+        label: Editions section heading
+        type: object
+        fields:
+          - { name: eyebrow, label: Small label, type: string }
+          - { name: heading, label: Heading, type: string }
+          - { name: text, label: Intro, type: text }
+      - name: moods
+        label: Find by feeling
+        type: object
+        fields:
+          - { name: eyebrow, label: Small label, type: string }
+          - { name: heading, label: Heading, type: string }
+          - { name: placeholder, label: Search box hint, type: string }
+          - { name: items, label: Mood tags, type: string, list: true }
+      - name: reserved
+        label: Reserved collection text
+        type: object
+        fields:
+          - { name: eyebrow, label: Small label, type: string }
+          - { name: heading, label: Heading, type: string }
+          - { name: text, label: Intro, type: text }
+          - { name: button, label: Button text, type: string }
+          - { name: button_link, label: Button link, type: string }
+          - { name: locked_label, label: Label under locked pieces, type: string }
+      - name: hands
+        label: The Hands heading
+        type: object
+        fields:
+          - { name: eyebrow, label: Small label, type: string }
+          - { name: heading, label: Heading, type: string }
+      - name: call
+        label: Fabric call section
+        type: object
+        fields:
+          - { name: eyebrow, label: Small label, type: string }
+          - { name: heading, label: Heading, type: string }
+          - { name: text, label: Intro, type: text }
+          - { name: button, label: Button text, type: string }
+          - { name: button_link, label: Booking link, type: string }
+      - name: footer
+        label: Footer
+        type: object
+        fields:
+          - { name: line, label: Footer line, type: string }
+          - { name: instagram, label: Instagram link, type: string }
+          - { name: whatsapp, label: WhatsApp link, type: string }
+  - name: editions
+    label: Editions (garments)
+    type: file
+    path: content/editions.json
+    format: json
+    fields:
+      - name: items
+        label: Pieces
+        type: object
+        list: true
+        fields:
+          - { name: name, label: Name, type: string }
+          - { name: label, label: Edition label (e.g. Edition 3 / 8), type: string }
+          - { name: materials, label: Fabric and craft, type: string }
+          - { name: price, label: Price text, type: string }
+          - { name: tint, label: Colour when no photo, type: select, options: { values: [blush, sage, lavender, peach] } }
+          - { name: image, label: Photo, type: image }
+  - name: artisans
+    label: Artisans
+    type: file
+    path: content/artisans.json
+    format: json
+    fields:
+      - name: items
+        label: Artisans
+        type: object
+        list: true
+        fields:
+          - { name: name, label: Name, type: string }
+          - { name: craft, label: Craft and years, type: string }
+          - { name: bio, label: Short line, type: text }
+          - { name: tint, label: Colour when no photo, type: select, options: { values: [blush, sage, lavender, peach] } }
+          - { name: image, label: Photo, type: image }
+  - name: reserved
+    label: Reserved pieces
+    type: file
+    path: content/reserved.json
+    format: json
+    fields:
+      - name: items
+        label: Locked pieces
+        type: object
+        list: true
+        fields:
+          - { name: tint, label: Colour when no photo, type: select, options: { values: [blush, sage, lavender, peach] } }
+          - { name: image, label: Photo (shown blurred), type: image }
