@@ -68,7 +68,7 @@ nav{position:sticky;top:0;z-index:40;display:flex;justify-content:space-between;
 .ornament svg{width:34px;height:20px}
 .ornament::after{content:"";height:1px;width:46px;background:var(--rose)}
 .row{display:flex;gap:2.2rem;overflow-x:auto;padding:0 0 1.5rem;scrollbar-width:thin;scrollbar-color:var(--rose) transparent}
-.ed{flex:0 0 262px}
+.ed{flex:0 0 clamp(220px,calc((100% - 6.6rem) / 4),262px)}
 .arch{aspect-ratio:3/4;border-radius:999px 999px 8px 8px;border:1.5px solid var(--rose);padding:8px;transition:transform .4s}
 .ed:hover .arch{transform:translateY(-6px)}
 .arch .in{height:100%;border-radius:999px 999px 5px 5px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:1.2rem;gap:.5rem;color:#4A2A3A}
@@ -163,7 +163,11 @@ footer{min-height:540px;padding:2.2rem calc(8vw + 44px) calc(2.2rem + env(safe-a
 
 <div class="border flip"></div>
 
-\1<span data-t="editions.eyebrow"></span></div>\n    <h2 data-t="editions.heading"></h2>\n    <p data-t="editions.text"></p>
+<section id="editions">
+  <div class="sec-head">
+    <div class="ornament mono"><svg viewBox="0 0 100 60"><use href="#lotus"/></svg><span data-t="editions.eyebrow"></span></div>
+    <h2 data-t="editions.heading"></h2>
+    <p data-t="editions.text"></p>
   </div>
   <div class="row" id="editions-list"></div>
 </section>
