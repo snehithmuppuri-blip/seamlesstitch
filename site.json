@@ -1,0 +1,46 @@
+{
+  "brand_native": "सीमलेस स्टिच",
+  "nav": { "editions": "Editions", "reserved": "Reserved", "hands": "The Hands", "call": "Book a Call" },
+  "hero": {
+    "blessing": "शुभ आरंभ",
+    "location": "Hyderabad, India",
+    "line1": "One thread.",
+    "line2": "One story.",
+    "line3": "One you.",
+    "text": "Lehengas, sarees and dresses designed in Hyderabad and finished by hand in small numbered editions, inspired by temple textiles, lotus motifs and the embroidery traditions of the Deccan.",
+    "button": "View current editions",
+    "featured_label": "Charminar Dusk · Edition 3 / 8"
+  },
+  "editions": {
+    "eyebrow": "Current Editions",
+    "heading": "Pieces in circulation right now",
+    "text": "Each design is made in a fixed, small quantity. Once an edition is gone, it does not return."
+  },
+  "moods": {
+    "eyebrow": "Find by Feeling",
+    "heading": "Search the design DNA",
+    "placeholder": "Try 'Old Hyderabad' or 'Minimal Royal'...",
+    "items": ["Old Hyderabad", "Minimal Royal", "Monsoon Palette", "Bridal Rebellion", "Temple Heritage", "Modern Drape"]
+  },
+  "reserved": {
+    "eyebrow": "By Invitation",
+    "heading": "The Reserved Collection",
+    "text": "Three pieces are held back each season, shown only to those who request access.",
+    "button": "Request Access",
+    "button_link": "#",
+    "locked_label": "Locked"
+  },
+  "hands": { "eyebrow": "Provenance", "heading": "Meet the hands behind the thread" },
+  "call": {
+    "eyebrow": "Anywhere in the world",
+    "heading": "See it before you wear it",
+    "text": "Book a 15-minute video walkthrough with our Hyderabad studio to see fabric, drape and zari detail live.",
+    "button": "Book a Fabric Call",
+    "button_link": "#"
+  },
+  "footer": {
+    "line": "Designed and stitched in Hyderabad, worn everywhere.",
+    "instagram": "#",
+    "whatsapp": "#"
+  }
+}

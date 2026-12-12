@@ -1,0 +1,50 @@
+# Decap CMS config. Replace the repo below. On Vercel, sign-in needs an OAuth
+# proxy: set base_url to your proxy (see GUIDE.md). Pages CMS needs none of this.
+backend:
+  name: github
+  repo: YOUR-GITHUB-USERNAME/YOUR-REPO-NAME
+  branch: main
+  # base_url: https://YOUR-OAUTH-PROXY.example.com
+media_folder: images
+public_folder: /images
+collections:
+  - name: content
+    label: Website content
+    files:
+      - name: editions
+        label: Editions (garments)
+        file: content/editions.json
+        fields:
+          - label: Pieces
+            name: items
+            widget: list
+            fields:
+              - { label: Name, name: name, widget: string }
+              - { label: Edition label, name: label, widget: string }
+              - { label: Fabric and craft, name: materials, widget: string }
+              - { label: Price text, name: price, widget: string }
+              - { label: Colour when no photo, name: tint, widget: select, options: [blush, sage, lavender, peach] }
+              - { label: Photo, name: image, widget: image, required: false }
+      - name: artisans
+        label: Artisans
+        file: content/artisans.json
+        fields:
+          - label: Artisans
+            name: items
+            widget: list
+            fields:
+              - { label: Name, name: name, widget: string }
+              - { label: Craft and years, name: craft, widget: string }
+              - { label: Short line, name: bio, widget: text }
+              - { label: Colour when no photo, name: tint, widget: select, options: [blush, sage, lavender, peach] }
+              - { label: Photo, name: image, widget: image, required: false }
+      - name: reserved
+        label: Reserved pieces
+        file: content/reserved.json
+        fields:
+          - label: Locked pieces
+            name: items
+            widget: list
+            fields:
+              - { label: Colour when no photo, name: tint, widget: select, options: [blush, sage, lavender, peach] }
+              - { label: Photo (shown blurred), name: image, widget: image, required: false }
