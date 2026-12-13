@@ -1,9 +1,9 @@
 {
   "items": [
-    { "name": "Sarees", "text": "Handloom cotton with a soft hand, made to be worn often.", "tint": "oat", "image": "" },
+    { "name": "Sarees", "text": "Handloom cotton with a soft hand, made to be worn often.", "tint": "peach", "image": "" },
     { "name": "Dresses", "text": "Easy silhouettes for ordinary days and the ones that need a little more.", "tint": "sage", "image": "" },
-    { "name": "Kurtas and jackets", "text": "Contemporary cuts finished with hand-thread embroidery.", "tint": "rose", "image": "" },
-    { "name": "Blouses", "text": "Vintage-minded shapes, reinterpreted. Wear them with a saree, or without.", "tint": "indigo", "image": "" },
-    { "name": "Objects", "text": "Handcrafted pieces we chose to sit alongside the clothes.", "tint": "oat", "image": "" }
+    { "name": "Kurtas and jackets", "text": "Contemporary cuts finished with hand-thread embroidery.", "tint": "blush", "image": "" },
+    { "name": "Blouses", "text": "Vintage-minded shapes, reinterpreted. Wear them with a saree, or without.", "tint": "lavender", "image": "" },
+    { "name": "Objects", "text": "Handcrafted pieces we chose to sit alongside the clothes.", "tint": "peach", "image": "" }
   ]
 }

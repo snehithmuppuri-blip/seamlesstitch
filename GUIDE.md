@@ -25,7 +25,7 @@ Note: Instagram does not allow a message to be pre-filled, so that link just ope
 2. Open `content/pieces.json`, copy one `{ ... }` block inside `items`, and paste it after a comma.
 3. Change `name`, `materials`, `price`, `tag`, and set `"image": "images/cotton-saree.jpg"`.
 4. Commit. Remove a piece by deleting its block (keep the commas between blocks correct).
-`tint` (oat, sage, rose, indigo) is the colour shown when there is no photo.
+`tint` (blush, sage, lavender, peach) is the colour shown when there is no photo.
 
 ## Edit without touching code: pick one
 **Option A, Pages CMS (easiest, no hosting setup).** Go to pagescms.org, sign in with GitHub, choose this repo. The file `.pages.yml` already describes every form. Saving a form commits to GitHub and Vercel redeploys.

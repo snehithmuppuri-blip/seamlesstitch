@@ -119,7 +119,7 @@ content:
         fields:
           - { name: name, label: Name, type: string }
           - { name: text, label: One line, type: text }
-          - { name: tint, label: Colour until a photo is added, type: select, options: { values: [oat, sage, rose, indigo] } }
+          - { name: tint, label: Colour until a photo is added, type: select, options: { values: [blush, sage, lavender, peach] } }
           - { name: image, label: Photograph, type: image }
   - name: pieces
     label: Pieces (products)
@@ -136,5 +136,5 @@ content:
           - { name: materials, label: Fabric and craft, type: string }
           - { name: price, label: Price, type: string }
           - { name: tag, label: Small tag (e.g. New, Sold out), type: string }
-          - { name: tint, label: Colour until a photo is added, type: select, options: { values: [oat, sage, rose, indigo] } }
+          - { name: tint, label: Colour until a photo is added, type: select, options: { values: [blush, sage, lavender, peach] } }
           - { name: image, label: Photograph, type: image }

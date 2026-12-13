@@ -21,7 +21,7 @@ collections:
             fields:
               - { label: Name, name: name, widget: string }
               - { label: One line, name: text, widget: text }
-              - { label: Colour until a photo is added, name: tint, widget: select, options: [oat, sage, rose, indigo] }
+              - { label: Colour until a photo is added, name: tint, widget: select, options: [blush, sage, lavender, peach] }
               - { label: Photograph, name: image, widget: image, required: false }
       - name: pieces
         label: Pieces (products)
@@ -35,5 +35,5 @@ collections:
               - { label: Fabric and craft, name: materials, widget: string }
               - { label: Price, name: price, widget: string }
               - { label: Small tag, name: tag, widget: string, required: false }
-              - { label: Colour until a photo is added, name: tint, widget: select, options: [oat, sage, rose, indigo] }
+              - { label: Colour until a photo is added, name: tint, widget: select, options: [blush, sage, lavender, peach] }
               - { label: Photograph, name: image, widget: image, required: false }
