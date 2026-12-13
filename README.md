@@ -4,7 +4,7 @@ Homepage prototype for Seamlesstitch, a Hyderabad designer label for lehengas, s
 
 ## Files
 - `index.html` — final homepage (single file, no build step). Scroll-driven three-pink stitch line ending in an embroidered lotus hoop.
-- `content/*.json` — all page text, garments, artisans and links (edit these, not the HTML).
+- `content/*.json` — all page text, collections, pieces and contact details (edit these, not the HTML).
 - `admin/` and `.pages.yml` — optional form-based editors. See `GUIDE.md`.
 - `images/` — put photos here.
 - `archive/` — earlier design versions and an alternative corporate storefront layout.

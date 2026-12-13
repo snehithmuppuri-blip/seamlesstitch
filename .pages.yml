@@ -3,8 +3,22 @@ media:
   input: images
   output: /images
 content:
+  - name: contact
+    label: Contact (WhatsApp and Instagram)
+    type: file
+    path: content/site.json
+    format: json
+    fields:
+      - name: contact
+        label: Where customers message you
+        type: object
+        fields:
+          - { name: whatsapp_number, label: "WhatsApp number with country code, digits only (e.g. 919876543210)", type: string }
+          - { name: instagram_handle, label: Instagram handle (without @), type: string }
+          - { name: email, label: Email (optional), type: string }
+          - { name: message_template, label: "First message customers send ({piece} becomes the product name)", type: text }
   - name: site
-    label: Page text and links
+    label: Page text
     type: file
     path: content/site.json
     format: json
@@ -13,73 +27,104 @@ content:
         label: Menu
         type: object
         fields:
-          - { name: editions, label: Editions, type: string }
-          - { name: reserved, label: Reserved, type: string }
-          - { name: hands, label: The Hands, type: string }
-          - { name: call, label: Book a Call, type: string }
+          - { name: collections, label: Collections, type: string }
+          - { name: pieces, label: Pieces, type: string }
+          - { name: craft, label: Craft, type: string }
+          - { name: order, label: How to order, type: string }
       - name: hero
         label: Top of page
         type: object
         fields:
-          - { name: blessing, label: Small blessing line, type: string }
-          - { name: location, label: Location line, type: string }
-          - { name: line1, label: Headline line 1, type: string }
-          - { name: line2, label: Headline line 2, type: string }
-          - { name: line3, label: Headline line 3 (highlighted), type: string }
-          - { name: text, label: Intro paragraph, type: text }
-          - { name: button, label: Button text, type: string }
-          - { name: featured_label, label: Caption on the arch, type: string }
-      - name: editions
-        label: Editions section heading
+          - { name: line1, label: Headline, type: string }
+          - { name: line2, label: Headline second line (highlighted), type: string }
+          - { name: text, label: Intro, type: text }
+          - { name: button, label: Button, type: string }
+          - { name: button2, label: Link, type: string }
+          - { name: image, label: Hero photograph, type: image }
+          - { name: photo_label, label: Placeholder caption, type: string }
+      - name: statement
+        label: Opening statement
         type: object
         fields:
-          - { name: eyebrow, label: Small label, type: string }
+          - { name: text, label: Statement, type: text }
+      - name: collections
+        label: Collections heading
+        type: object
+        fields:
+          - { name: label, label: Small label, type: string }
+          - { name: heading, label: Heading, type: string }
+      - name: pieces
+        label: Pieces heading
+        type: object
+        fields:
+          - { name: label, label: Small label, type: string }
           - { name: heading, label: Heading, type: string }
           - { name: text, label: Intro, type: text }
-      - name: moods
-        label: Find by feeling
+      - name: craft
+        label: Craft
         type: object
         fields:
-          - { name: eyebrow, label: Small label, type: string }
+          - { name: label, label: Small label, type: string }
           - { name: heading, label: Heading, type: string }
-          - { name: placeholder, label: Search box hint, type: string }
-          - { name: items, label: Mood tags, type: string, list: true }
-      - name: reserved
-        label: Reserved collection text
+          - name: items
+            label: Blocks
+            type: object
+            list: true
+            fields:
+              - { name: title, label: Title, type: string }
+              - { name: text, label: Text, type: text }
+      - name: about
+        label: About
         type: object
         fields:
-          - { name: eyebrow, label: Small label, type: string }
+          - { name: label, label: Small label, type: string }
+          - { name: heading, label: Heading, type: string }
+          - { name: paragraphs, label: Paragraphs, type: text, list: true }
+          - { name: signoff, label: Sign-off, type: string }
+          - { name: image, label: Photograph, type: image }
+          - { name: photo_label, label: Placeholder caption, type: string }
+      - name: order
+        label: How to order
+        type: object
+        fields:
+          - { name: label, label: Small label, type: string }
           - { name: heading, label: Heading, type: string }
           - { name: text, label: Intro, type: text }
-          - { name: button, label: Button text, type: string }
-          - { name: button_link, label: Button link, type: string }
-          - { name: locked_label, label: Label under locked pieces, type: string }
-      - name: hands
-        label: The Hands heading
-        type: object
-        fields:
-          - { name: eyebrow, label: Small label, type: string }
-          - { name: heading, label: Heading, type: string }
-      - name: call
-        label: Fabric call section
-        type: object
-        fields:
-          - { name: eyebrow, label: Small label, type: string }
-          - { name: heading, label: Heading, type: string }
-          - { name: text, label: Intro, type: text }
-          - { name: button, label: Button text, type: string }
-          - { name: button_link, label: Booking link, type: string }
+          - name: steps
+            label: Steps
+            type: object
+            list: true
+            fields:
+              - { name: title, label: Title, type: string }
+              - { name: text, label: Text, type: text }
+          - { name: whatsapp_button, label: WhatsApp button, type: string }
+          - { name: instagram_button, label: Instagram button, type: string }
+          - { name: note, label: Note under buttons, type: text }
       - name: footer
         label: Footer
         type: object
         fields:
           - { name: line, label: Footer line, type: string }
-          - { name: instagram, label: Instagram link, type: string }
-          - { name: whatsapp, label: WhatsApp link, type: string }
-  - name: editions
-    label: Editions (garments)
+          - { name: copy, label: Copyright line, type: string }
+  - name: collections
+    label: Collections
     type: file
-    path: content/editions.json
+    path: content/collections.json
+    format: json
+    fields:
+      - name: items
+        label: Collections
+        type: object
+        list: true
+        fields:
+          - { name: name, label: Name, type: string }
+          - { name: text, label: One line, type: text }
+          - { name: tint, label: Colour until a photo is added, type: select, options: { values: [blush, sage, lavender, peach] } }
+          - { name: image, label: Photograph, type: image }
+  - name: pieces
+    label: Pieces (products)
+    type: file
+    path: content/pieces.json
     format: json
     fields:
       - name: items
@@ -88,37 +133,8 @@ content:
         list: true
         fields:
           - { name: name, label: Name, type: string }
-          - { name: label, label: Edition label (e.g. Edition 3 / 8), type: string }
           - { name: materials, label: Fabric and craft, type: string }
-          - { name: price, label: Price text, type: string }
-          - { name: tint, label: Colour when no photo, type: select, options: { values: [blush, sage, lavender, peach] } }
-          - { name: image, label: Photo, type: image }
-  - name: artisans
-    label: Artisans
-    type: file
-    path: content/artisans.json
-    format: json
-    fields:
-      - name: items
-        label: Artisans
-        type: object
-        list: true
-        fields:
-          - { name: name, label: Name, type: string }
-          - { name: craft, label: Craft and years, type: string }
-          - { name: bio, label: Short line, type: text }
-          - { name: tint, label: Colour when no photo, type: select, options: { values: [blush, sage, lavender, peach] } }
-          - { name: image, label: Photo, type: image }
-  - name: reserved
-    label: Reserved pieces
-    type: file
-    path: content/reserved.json
-    format: json
-    fields:
-      - name: items
-        label: Locked pieces
-        type: object
-        list: true
-        fields:
-          - { name: tint, label: Colour when no photo, type: select, options: { values: [blush, sage, lavender, peach] } }
-          - { name: image, label: Photo (shown blurred), type: image }
+          - { name: price, label: Price, type: string }
+          - { name: tag, label: Small tag (e.g. New, Sold out), type: string }
+          - { name: tint, label: Colour until a photo is added, type: select, options: { values: [blush, sage, lavender, peach] } }
+          - { name: image, label: Photograph, type: image }
