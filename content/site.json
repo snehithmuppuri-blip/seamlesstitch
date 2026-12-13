@@ -1,60 +1,62 @@
 {
-  "nav": {
-    "editions": "Editions",
-    "reserved": "Reserved",
-    "hands": "The Hands",
-    "call": "Book a Call"
-  },
+  "nav": { "collections": "Collections", "pieces": "Pieces", "craft": "Craft", "order": "How to order" },
   "hero": {
-    "blessing": "शुभ आरंभ",
-    "location": "Hyderabad, India",
-    "line1": "One thread.",
-    "line2": "One story.",
-    "line3": "One you.",
-    "text": "Lehengas, sarees and dresses designed in Hyderabad and finished by hand in small numbered editions, inspired by temple textiles, lotus motifs and the embroidery traditions of the Deccan.",
-    "button": "View current editions",
-    "featured_label": "Charminar Dusk · Edition 3 / 8"
+    "line1": "Thoughtfully made with creative hands for every wear.",
+    "line2": "Be that Unique you!",
+    "text": "Handloom cotton sarees and dresses, hand-embroidered kurtas and jackets, retro-inspired blouses and handcrafted objects. Designed in Hyderabad.",
+    "button": "View the collection",
+    "button2": "Message us",
+    "photo_label": "Photograph to come",
+    "image": ""
   },
-  "editions": {
-    "eyebrow": "Current Editions",
-    "heading": "Pieces in circulation right now",
-    "text": "Each design is made in a fixed, small quantity. Once an edition is gone, it does not return."
+  "statement": {
+    "text": "We design clothes the way we like to wear them: soft, well cut, and made by people who know the cloth. Nothing here is rushed, and nothing is priced to be out of reach."
   },
-  "moods": {
-    "eyebrow": "Find by Feeling",
-    "heading": "Search the design DNA",
-    "placeholder": "Try 'Old Hyderabad' or 'Minimal Royal'...",
+  "collections": { "label": "Collections", "heading": "Five ways to wear handmade" },
+  "pieces": {
+    "label": "New pieces",
+    "heading": "Recently made",
+    "text": "Each piece is made in a small batch. Message us to order, or to ask about size, colour and fabric."
+  },
+  "craft": {
+    "label": "Craft",
+    "heading": "Made by hand, in small batches",
     "items": [
-      "Old Hyderabad",
-      "Minimal Royal",
-      "Monsoon Palette",
-      "Bridal Rebellion",
-      "Temple Heritage",
-      "Modern Drape"
+      { "title": "Woven by hand", "text": "Each length is woven on a handloom in [region]. Small variations in the weave are the mark of the loom, not a flaw." },
+      { "title": "Embroidered by hand", "text": "Our kurtas and jackets are finished with hand-thread embroidery, one stitch at a time, by [name or group]." },
+      { "title": "Made in small batches", "text": "We make what we can make well. When a piece is gone, we say so." }
     ]
   },
-  "reserved": {
-    "eyebrow": "By Invitation",
-    "heading": "The Reserved Collection",
-    "text": "Three pieces are held back each season, shown only to those who request access.",
-    "button": "Request Access",
-    "button_link": "#",
-    "locked_label": "Locked"
+  "about": {
+    "label": "About",
+    "heading": "A small, independent label",
+    "paragraphs": [
+      "I started Seamlesstitch because [your reason, in one or two honest sentences].",
+      "I design in Hyderabad and work with [weavers, embroiderers and makers] who have worked with cloth for [years or generations].",
+      "I want the clothes to feel special without being out of reach, so I keep the making careful and the pricing considered. [Add one true sentence on how.]"
+    ],
+    "signoff": "[Your name], founder and designer",
+    "photo_label": "Studio photograph to come",
+    "image": ""
   },
-  "hands": {
-    "eyebrow": "Provenance",
-    "heading": "Meet the hands behind the thread"
+  "order": {
+    "label": "How to order",
+    "heading": "Order by message",
+    "text": "There is no cart and no checkout. You message us, we talk, and we confirm everything with you directly.",
+    "steps": [
+      { "title": "Choose a piece", "text": "Pick something from this page or from our Instagram posts." },
+      { "title": "Send us a message", "text": "Message us on WhatsApp or Instagram. You can send photos, a colour you have in mind, or the post you like." },
+      { "title": "Confirm in the chat", "text": "We confirm size, price, delivery and payment with you in the conversation. [Payment options, to confirm.]" }
+    ],
+    "whatsapp_button": "Message on WhatsApp",
+    "instagram_button": "Message on Instagram",
+    "note": "Photographs are welcome. Send a reference, a post or a colour, and we will tell you what is possible."
   },
-  "call": {
-    "eyebrow": "Anywhere in the world",
-    "heading": "See it before you wear it",
-    "text": "Book a 15-minute video walkthrough with our Hyderabad studio to see fabric, drape and zari detail live.",
-    "button": "Book a Fabric Call",
-    "button_link": "#"
+  "contact": {
+    "whatsapp_number": "",
+    "instagram_handle": "",
+    "email": "",
+    "message_template": "Hello Seamlesstitch, I would like to know more about {piece}. {link}"
   },
-  "footer": {
-    "line": "Designed and stitched in Hyderabad, worn everywhere.",
-    "instagram": "#",
-    "whatsapp": "#"
-  }
+  "footer": { "line": "Designed in Hyderabad.", "copy": "© 2026 Seamlesstitch" }
 }

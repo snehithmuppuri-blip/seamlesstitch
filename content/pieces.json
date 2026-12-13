@@ -1,0 +1,8 @@
+{
+  "items": [
+    { "name": "Handloom saree", "materials": "Handloom cotton · [region]", "price": "₹ [price]", "tag": "New", "tint": "oat", "image": "" },
+    { "name": "Cotton dress", "materials": "Handloom cotton · [fit details]", "price": "₹ [price]", "tag": "New", "tint": "sage", "image": "" },
+    { "name": "Embroidered kurta", "materials": "Cotton · hand-thread embroidery", "price": "₹ [price]", "tag": "", "tint": "rose", "image": "" },
+    { "name": "Retro blouse", "materials": "Cotton · vintage-inspired cut", "price": "₹ [price]", "tag": "", "tint": "indigo", "image": "" }
+  ]
+}
